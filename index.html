@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fabinho Barbearia Cortes - Agendamento</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="calendar.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffd700">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Fabinho Barbearia">
+    <link rel="apple-touch-icon" href="/logo para o app.png">
+</head>
+<body>
+    <div class="container">
+        <!-- Step 1: Login -->
+        <div class="step active" id="step1">
+            <div class="logo-container">
+                <button type="button" class="owner-button main-logo-button" onclick="showOwnerLogin()">
+                    <img src="/logo para o app.png" alt="Fabinho Barbearia Cortes" class="logo-small">
+                </button>
+            </div>
+            <div style="text-align: center; margin: 30px 0;">
+                <h2>Bem-vindo à Barbearia!</h2>
+                <p style="color: rgba(255,255,255,0.7); margin-top: 10px; font-style: italic; font-size: 16px; line-height: 1.6;">
+                    "Consagre ao Senhor<br>
+                    tudo o que você faz,<br>
+                    e os seus planos serão bem-sucedidos.<br>
+                    <span style="font-size: 14px; opacity: 0.8;">Provérbios 16:3</span>"
+                </p>
+            </div>
+            <button onclick="showStep(2)" style="width: 100%;">Começar Agendamento</button>
+        </div>
+
+        <!-- Step 2: Service Selection -->
+        <div class="step" id="step2">
+            <div class="step-header">
+                <h2>Escolha o Serviço</h2>
+            </div>
+            <div class="service-cards">
+                <div class="service-card" data-service="corte" data-price="30" data-time="30">
+                    <div class="service-icon">✂️</div>
+                    <h3>Corte de Cabelo</h3>
+                    <p class="price">R$ 30</p>
+                    <p class="duration">30 min</p>
+                </div>
+                <div class="service-card" data-service="combo" data-price="40" data-time="60">
+                    <div class="service-icon">💈</div>
+                    <h3>Combo</h3>
+                    <p class="price">R$ 40</p>
+                    <p class="duration">60 min</p>
+                </div>
+            </div>
+            <button class="back-button bottom-nav-button" onclick="showStep(1)">Voltar</button>
+        </div>
+
+        <!-- Step 3: Date Selection -->
+        <div class="step" id="step3">
+            <div class="step-header">
+                <h2>Escolha a Data</h2>
+            </div>
+            <div class="date-selector">
+                <!-- Dynamic content populated by script.js -->
+            </div>
+            <button class="back-button bottom-nav-button" onclick="showStep(2)">Voltar</button>
+        </div>
+
+        <!-- Step 4: Time Selection -->
+        <div class="step" id="step4">
+            <div class="step-header">
+                <h2>Escolha o Horário</h2>
+            </div>
+            <div class="time-slots">
+                <!-- time slots will be populated dynamically -->
+            </div>
+            <button class="back-button bottom-nav-button" onclick="showStep(3)">Voltar</button>
+        </div>
+
+        <!-- Step 5: Client Information -->
+        <div class="step" id="step5">
+            <div class="step-header">
+                <h2>Seus Dados</h2>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <button type="button" id="toggleClientMode" style="background: rgba(255,255,255,0.1); color: #fff; margin-bottom: 15px;">
+                    <span id="clientModeText">Escolher Cliente Cadastrado</span>
+                </button>
+            </div>
+            <div id="clientSelectContainer" style="display: none; margin-bottom: 20px;">
+                <div style="position: relative;">
+                    <input type="text" id="clientSearchInput" placeholder="Pesquisar cliente..." style="width: 100%; padding: 15px 40px 15px 20px; border-radius: 15px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);">
+                    <span style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.6); font-size: 18px; cursor: pointer;">🔍</span>
+                </div>
+                <div id="clientSearchResults" style="margin-top: 10px; max-height: 200px; overflow-y: auto; background: rgba(255,255,255,0.05); border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); display: none;"></div>
+            </div>
+            <form id="clientForm">
+                <input type="text" id="firstName" placeholder="Nome" required>
+                <input type="text" id="lastName" placeholder="Sobrenome" required>
+                <input type="tel" id="whatsapp" placeholder="WhatsApp (11)" required>
+                <button type="submit">Finalizar Agendamento</button>
+            </form>
+            <div style="margin-top: 20px; text-align: center;">
+                <button type="button" id="registerNewClient" style="background: transparent; border: 1px solid #ffd700; color: #ffd700;">
+                    Cadastrar Novo Cliente
+                </button>
+            </div>
+            <button class="back-button bottom-nav-button" onclick="showStep(4)">Voltar</button>
+        </div>
+
+        <!-- Owner Login Modal -->
+        <div class="modal" id="ownerModal">
+            <div class="modal-content">
+                <div class="logo-container">
+                    <button type="button" class="owner-button main-logo-button" onclick="showOwnerLogin()">
+                        <img src="/logo para o app.png" alt="Fabinho Barbearia Cortes" class="logo-small">
+                    </button>
+                </div>
+                <h2>Área do Proprietário</h2>
+                <form id="ownerLoginForm">
+                    <input type="password" id="ownerPassword" placeholder="Digite a senha" required>
+                </form>
+                <p class="error-message" id="ownerLoginError">Senha incorreta!</p>
+                <div class="modal-actions">
+                    <button type="submit" form="ownerLoginForm" class="owner-enter">Entrar</button>
+                    <button type="button" class="close-button" onclick="closeOwnerLogin()">Voltar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Owner Dashboard -->
+        <div class="step" id="ownerDashboard">
+            
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-section="dashboard">Dashboard</button>
+                <button class="nav-tab" data-section="services">Serviços</button>
+                <button class="nav-tab" data-section="appointments">Agendamentos</button>
+                <button class="nav-tab" data-section="finance">Financeiro</button>
+            </div>
+            
+            <div class="logo-container">
+                <button type="button" class="owner-button main-logo-button" onclick="showOwnerLogin()">
+                    <img src="/logo para o app.png" alt="Fabinho Barbearia Cortes" class="logo-small">
+                </button>
+            </div>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Dashboard Section -->
+                <div class="content-section active" id="dashboard-section">
+                    <h2>Painel do Proprietário</h2>
+                    
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <h3>Agendamentos Hoje</h3>
+                            <p class="stat-number" id="todayBookings">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Faturamento do Dia</h3>
+                            <p class="stat-number" id="todayRevenue">R$ 0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Agendamentos da Semana</h3>
+                            <p class="stat-number" id="weekBookings">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bookings-list">
+                        <h3>Agendamentos Recentes</h3>
+                        <div id="recentBookings"></div>
+                    </div>
+                    
+                    <button onclick="resetToClient()">Voltar para Cliente</button>
+                </div>
+                
+                <!-- Services Section -->
+                <div class="content-section" id="services-section">
+                    <div class="service-manager">
+                        <h4>Serviços</h4>
+                        <div id="serviceList" class="service-list"></div>
+                        
+                        <form id="serviceForm" class="service-form">
+                            <div class="photo-upload">
+                                <label for="servicePhoto" class="photo-label">
+                                    <div class="photo-preview" id="photoPreview" aria-hidden="true"></div>
+                                    <input type="file" id="servicePhoto" accept="image/*">
+                                </label>
+                            </div>
+                            <input type="text" id="serviceName" placeholder="Nome do serviço" required>
+                            <input type="number" id="servicePrice" placeholder="Preço (R$)" required min="0">
+                            <input type="number" id="serviceDuration" placeholder="Duração (min)" required min="1">
+                            <div class="form-actions">
+                                <button type="submit" id="saveService">Criar</button>
+                                <button type="button" id="cancelEdit" style="display:none;">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Appointments Section -->
+                <div class="content-section" id="appointments-section">
+                    <div class="appointments-manager">
+                        <h4>Calendário de Agendamentos</h4>
+                        <div id="appointmentsCalendar" class="appointments-calendar" aria-live="polite"></div>
+                        <div id="appointmentsList" class="appointments-list" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <!-- Finance Section -->
+                <div class="content-section" id="finance-section">
+                    <div class="finance-manager">
+                        <h4>Controle Financeiro</h4>
+                        <div class="finance-filters">
+                            <div class="filter-group">
+                                <label for="financeStartDate">Data Inicial</label>
+                                <input type="date" id="financeStartDate">
+                            </div>
+                            <div class="filter-group">
+                                <label for="financeEndDate">Data Final</label>
+                                <input type="date" id="financeEndDate">
+                            </div>
+                            <button id="calculateEarnings" class="calculate-button">Calcular Ganhos</button>
+                        </div>
+                        <div class="finance-results">
+                            <div class="finance-summary">
+                                <div class="summary-card">
+                                    <h5>Total de Agendamentos</h5>
+                                    <p id="totalBookings">0</p>
+                                </div>
+                                <div class="summary-card">
+                                    <h5>Receita Total</h5>
+                                    <p id="totalRevenue">R$ 0,00</p>
+                                </div>
+                                <div class="summary-card">
+                                    <h5>Ticket Médio</h5>
+                                    <p id="averageTicket">R$ 0,00</p>
+                                </div>
+                            </div>
+                            <div class="finance-details">
+                                <h5>Detalhes por Serviço</h5>
+                                <div id="servicesBreakdown"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="step" id="success">
+            <div class="logo-container">
+                <button type="button" class="owner-button main-logo-button" onclick="showOwnerLogin()">
+                    <img src="/logo para o app.png" alt="Fabinho Barbearia Cortes" class="logo-small">
+                </button>
+            </div>
+            <h2>Agendamento Realizado com Sucesso!</h2>
+            <p>Agora clique no botão abaixo "Enviar comprovante ao proprietário"</p>
+            
+            <div class="confirmation-buttons" style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                <button onclick="sendClientConfirmation()" class="send-confirmation" style="background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); color: #fff;">
+                    <span style="margin-right: 8px; font-size: 14px;">📱</span>
+                    Enviar Comprovante ao Cliente
+                </button>
+            </div>
+            
+            <button onclick="resetBooking()" style="margin-top: 20px;">Novo Agendamento</button>
+        </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+    <script>
+        // Test localStorage functionality
+        if (typeof Storage !== "undefined") {
+            console.log('localStorage disponível');
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                console.log('localStorage funcionando corretamente');
+            } catch (e) {
+                console.error('Erro ao acessar localStorage:', e);
+            }
+        } else {
+            console.error('localStorage não disponível');
+        }
+        
+        // Test PWA functionality
+        if ('serviceWorker' in navigator) {
+            console.log('Service Worker disponível');
+        } else {
+            console.warn('Service Worker não disponível');
+        }
+        
+        if ('BeforeInstallPromptEvent' in window) {
+            console.log('Instalação PWA disponível');
+        } else {
+            console.log('Instalação PWA pode não estar disponível neste navegador');
+        }
+    </script>
+</body>
+</html>

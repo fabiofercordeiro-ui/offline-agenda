@@ -1,0 +1,574 @@
+/* Responsive */
+@media (max-width: 480px) {
+    .service-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .date-selector {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .time-slots {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Optimization */
+@media (max-width: 480px) {
+    .container {
+        width: 95%;
+        padding: 10px;
+    }
+
+    h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .logo-small {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Service Cards Mobile */
+    .service-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .service-card {
+        padding: 15px;
+    }
+
+    .service-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+    }
+
+    .service-card h3 {
+        font-size: 16px;
+    }
+
+    .price {
+        font-size: 20px;
+    }
+
+    /* Date Selector Mobile */
+    .date-selector {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .date-block {
+        padding: 15px 8px;
+    }
+
+    .day {
+        font-size: 12px;
+    }
+
+    .date {
+        font-size: 20px;
+    }
+
+    /* Time Slots Mobile */
+    .time-slots {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .time-slot {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    /* Forms Mobile */
+    input, button {
+        font-size: 14px;
+        padding: 12px 15px;
+    }
+
+    /* Dashboard Mobile */
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-number {
+        font-size: 28px;
+    }
+
+    /* Calendar Mobile */
+    .calendar-grid {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .calendar-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .calendar-weekdays {
+        gap: 1px;
+        font-size: 10px;
+    }
+
+    .calendar-days {
+        gap: 1px;
+    }
+
+    .calendar-day {
+        min-height: 35px;
+        min-width: 35px;
+        font-size: 11px;
+    }
+
+    .day-number {
+        font-size: 11px;
+    }
+
+    .day-count {
+        font-size: 8px;
+        padding: 1px 2px;
+    }
+
+    /* Navigation Tabs Mobile */
+    .nav-tabs {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0 15px;
+    }
+
+    .nav-tab {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    /* Dashboard Content Mobile */
+    .dashboard-content {
+        margin-top: 60px;
+        padding: 0 15px;
+    }
+
+    /* Service Item Mobile */
+    .service-item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .service-item .thumb {
+        width: 50px;
+        height: 50px;
+    }
+
+    .service-item .meta {
+        font-size: 12px;
+    }
+
+    .service-item .meta .name {
+        font-size: 14px;
+    }
+
+    .service-item .meta .sub {
+        font-size: 11px;
+    }
+
+    .service-item button {
+        padding: 5px 6px;
+        font-size: 11px;
+        min-width: 30px;
+    }
+
+    /* Appointments Mobile */
+    .ap-item {
+        padding: 10px;
+        gap: 5px;
+    }
+
+    .ap-time {
+        font-size: 13px;
+    }
+
+    .ap-meta strong {
+        font-size: 14px;
+    }
+
+    .ap-service {
+        font-size: 12px;
+    }
+
+    .ap-phone {
+        font-size: 11px;
+    }
+
+    /* Modal Mobile */
+    .modal-content {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+}
+
+/* Mobile adjustments for bottom nav button */
+@media (max-width: 480px) {
+    .bottom-nav-button {
+        bottom: 15px;
+        padding: 12px 30px;
+        font-size: 14px;
+        min-width: 120px;
+    }
+    
+    .step {
+        padding-bottom: 70px;
+    }
+}
+
+/* Very Small Screens */
+@media (max-width: 360px) {
+    .container {
+        width: 98%;
+        padding: 8px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .logo-small {
+        width: 100px;
+        height: 100px;
+    }
+
+    .service-cards {
+        gap: 10px;
+    }
+
+    .service-card {
+        padding: 12px;
+    }
+
+    .service-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    .service-card h3 {
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 18px;
+    }
+
+    .date-selector {
+        gap: 8px;
+    }
+
+    .date-block {
+        padding: 12px 6px;
+    }
+
+    .day {
+        font-size: 11px;
+    }
+
+    .date {
+        font-size: 18px;
+    }
+
+    .time-slots {
+        gap: 8px;
+    }
+
+    .time-slot {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .calendar-day {
+        min-height: 30px;
+        min-width: 30px;
+        font-size: 10px;
+    }
+
+    .day-number {
+        font-size: 10px;
+    }
+
+    .nav-tab {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Very Small Screens */
+@media (max-width: 360px) {
+    .bottom-nav-button {
+        bottom: 10px;
+        padding: 10px 25px;
+        font-size: 12px;
+        min-width: 100px;
+    }
+    
+    .step {
+        padding-bottom: 60px;
+    }
+}
+
+/* Tela de Computador - Zoom Aumentado */
+@media (min-width: 1025px) {
+    body {
+        font-size: 28px;
+    }
+
+    .container {
+        max-width: 900px;
+        padding: 50px;
+    }
+
+    h2 {
+        font-size: 42px;
+        margin-bottom: 40px;
+    }
+
+    .logo-small {
+        width: 300px;
+        height: 300px;
+    }
+
+    .service-cards {
+        gap: 45px;
+        margin-top: 45px;
+    }
+
+    .service-card {
+        padding: 45px;
+    }
+
+    .service-icon {
+        width: 140px;
+        height: 140px;
+        font-size: 60px;
+    }
+
+    .service-card h3 {
+        font-size: 32px;
+    }
+
+    .price {
+        font-size: 48px;
+    }
+
+    .duration {
+        font-size: 24px;
+    }
+
+    .date-selector {
+        gap: 30px;
+        margin-top: 45px;
+    }
+
+    .date-block {
+        padding: 35px 20px;
+    }
+
+    .day {
+        font-size: 24px;
+    }
+
+    .date {
+        font-size: 42px;
+    }
+
+    .time-slots {
+        gap: 30px;
+        margin-top: 45px;
+    }
+
+    .time-slot {
+        padding: 35px;
+        font-size: 30px;
+    }
+
+    input, button {
+        font-size: 24px;
+        padding: 20px 30px;
+    }
+
+    .dashboard-stats {
+        gap: 25px;
+        margin: 60px 0;
+    }
+
+    .stat-card {
+        padding: 50px;
+    }
+
+    .stat-number {
+        font-size: 60px;
+    }
+
+    .bookings-list {
+        padding: 50px;
+    }
+
+    .bookings-list h3 {
+        font-size: 32px;
+    }
+
+    .booking-item {
+        padding: 30px;
+        margin-bottom: 30px;
+    }
+
+    .booking-item h4 {
+        font-size: 28px;
+    }
+
+    .booking-item p {
+        font-size: 24px;
+    }
+
+    .calendar-grid {
+        max-width: 600px;
+    }
+
+    .calendar-title {
+        font-size: 24px;
+    }
+
+    #currentMonth {
+        font-size: 20px;
+    }
+
+    .calendar-weekdays {
+        font-size: 16px;
+    }
+
+    .calendar-day {
+        min-height: 65px;
+        min-width: 65px;
+        font-size: 16px;
+    }
+
+    .day-number {
+        font-size: 16px;
+    }
+
+    .day-count {
+        font-size: 12px;
+    }
+
+    .nav-tabs {
+        gap: 15px;
+        padding: 0 30px;
+    }
+
+    .nav-tab {
+        padding: 18px 36px;
+        font-size: 20px;
+    }
+
+    .dashboard-content {
+        margin-top: 120px;
+        padding: 0 30px;
+    }
+
+    .service-item {
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .service-item .thumb {
+        width: 66px;
+        height: 66px;
+    }
+
+    .service-item .meta {
+        font-size: 18px;
+    }
+
+    .service-item .meta .name {
+        font-size: 20px;
+    }
+
+    .service-item .meta .sub {
+        font-size: 16px;
+    }
+
+    .service-item button {
+        padding: 9px 12px;
+        font-size: 16px;
+        min-width: 45px;
+    }
+
+    .ap-item {
+        padding: 18px;
+        gap: 8px;
+    }
+
+    .ap-time {
+        font-size: 18px;
+    }
+
+    .ap-meta strong {
+        font-size: 20px;
+    }
+
+    .ap-service {
+        font-size: 16px;
+    }
+
+    .ap-phone {
+        font-size: 14px;
+    }
+
+    .modal-content {
+        padding: 60px;
+        max-width: 600px;
+    }
+
+    .modal-actions {
+        gap: 18px;
+        margin-top: 30px;
+    }
+
+    .modal-actions button {
+        font-size: 20px;
+        padding: 18px 30px;
+    }
+}
+
+/* Tela de Computador - Zoom Aumentado */
+@media (min-width: 1025px) {
+    .bottom-nav-button {
+        bottom: 30px;
+        padding: 20px 50px;
+        font-size: 20px;
+        min-width: 200px;
+    }
+    
+    .step {
+        padding-bottom: 100px;
+    }
+}

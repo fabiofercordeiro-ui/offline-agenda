@@ -1,0 +1,165 @@
+/* Calendar Grid */
+.calendar-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.calendar-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffd700;
+}
+
+.calendar-nav {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.calendar-nav button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    padding: 8px;
+    width: 32px;
+    height: 32px;
+    color: #ffd700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-nav button:hover {
+    background: rgba(255, 215, 0, 0.1);
+}
+
+#currentMonth {
+    color: #fff;
+    font-size: 14px;
+    min-width: 120px;
+    text-align: center;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.calendar-day:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.calendar-day.selected {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.08);
+}
+
+.calendar-day.today {
+    border-color: #ffd700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.calendar-day.monday {
+    opacity: 0.5;
+}
+
+.calendar-day.empty {
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+.calendar-day.has-bookings {
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+.day-number {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.day-count {
+    font-size: 10px;
+    color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+    padding: 2px 5px;
+    border-radius: 999px;
+    margin-top: 2px;
+}
+
+/* Appointment Items */
+.ap-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 3px solid rgba(255, 215, 0, 0.12);
+    margin-bottom: 8px;
+}
+
+.ap-time {
+    font-weight: 700;
+    color: #ffd700;
+    font-size: 14px;
+}
+
+.ap-meta strong {
+    display: block;
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 2px;
+}
+
+.ap-service {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.ap-phone {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+}

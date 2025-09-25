@@ -1,0 +1,639 @@
+/* Service Cards */
+.service-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* Step Header with Back Button */
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 35px;
+    padding: 0 10px;
+}
+
+.step-header h2 {
+    margin: 0;
+    flex: 1;
+    text-align: center;
+    font-size: 26px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Enhanced Back Button Styling */
+.back-button {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+    color: #ffd700;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    min-width: fit-content;
+}
+
+.back-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.back-button:hover {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 215, 0, 0.08) 100%);
+    border-color: #ffd700;
+    transform: translateX(-5px) translateY(-2px);
+    box-shadow: 
+        0 8px 25px rgba(255, 215, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.back-button:hover::before {
+    left: 100%;
+}
+
+.back-button:active {
+    transform: translateX(-3px) translateY(0);
+    box-shadow: 
+        0 4px 15px rgba(255, 215, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Add glow effect on hover */
+.back-button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.back-button:hover::after {
+    width: 200px;
+    height: 200px;
+}
+
+/* Add subtle animation to back arrow */
+.back-button span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.back-button:hover span {
+    transform: translateX(-3px) rotate(-5deg);
+}
+
+/* Adjust existing h2 styles */
+.step h2 {
+    margin-bottom: 30px;
+}
+
+.step-header + .service-cards,
+.step-header + .date-selector,
+.step-header + .time-slots {
+    margin-top: 0;
+}
+
+/* Bottom Navigation Button */
+.bottom-nav-button {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+    color: #ffd700;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    z-index: 100;
+    min-width: 150px;
+    backdrop-filter: blur(10px);
+}
+
+.bottom-nav-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+    transition: left 0.8s ease;
+}
+
+.bottom-nav-button:hover {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 215, 0, 0.08) 100%);
+    border-color: #ffd700;
+    transform: translateX(-50%) translateY(-3px);
+    box-shadow: 
+        0 8px 30px rgba(255, 215, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.bottom-nav-button:hover::before {
+    left: 100%;
+}
+
+.bottom-nav-button:active {
+    transform: translateX(-50%) translateY(-1px);
+    box-shadow: 
+        0 4px 20px rgba(255, 215, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Remove back-button from step-header */
+.step-header .back-button {
+    display: none;
+}
+
+/* Adjust step containers for fixed bottom button */
+.step {
+    padding-bottom: 80px;
+}
+
+/* Remove existing back-button styles that conflict */
+.back-button:not(.bottom-nav-button) {
+    display: none;
+}
+
+.service-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+    opacity: 0;
+}
+
+.service-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+    transition: left 0.8s ease;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+    animation: lightSweep 2s ease-in-out infinite;
+}
+
+.service-card:hover::after {
+    left: 100%;
+}
+
+.service-card.selected::before {
+    opacity: 1;
+    animation: lightSweep 2s ease-in-out infinite;
+}
+
+.service-card.selected::after {
+    animation: lightSlide 3s ease-in-out infinite;
+}
+
+@keyframes lightSweep {
+    0%, 100% {
+        transform: rotate(45deg) translateX(-100%);
+    }
+    50% {
+        transform: rotate(45deg) translateX(100%);
+    }
+}
+
+@keyframes lightSlide {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+.service-card.selected {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 
+        0 0 30px rgba(255, 215, 0, 0.3),
+        0 0 60px rgba(255, 215, 0, 0.2),
+        0 0 90px rgba(255, 215, 0, 0.1),
+        inset 0 0 30px rgba(255, 215, 0, 0.1);
+    animation: glow 2s ease-in-out infinite, pulse 1.5s ease-in-out infinite;
+}
+
+.service-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.service-icon::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, transparent 70%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.service-card:hover .service-icon::before,
+.service-card.selected .service-icon::before {
+    opacity: 1;
+    animation: iconGlow 2s ease-in-out infinite;
+}
+
+@keyframes iconGlow {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+.service-card:hover .service-icon {
+    animation: iconPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+    }
+}
+
+.service-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
+
+.price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffd700;
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 1;
+}
+
+.duration {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.service-card:hover h3 {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.service-card:hover .price {
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+}
+
+/* Add subtle particle effect */
+.service-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, rgba(255, 215, 0, 0.3), transparent),
+        radial-gradient(2px 2px at 80% 70%, rgba(255, 215, 0, 0.3), transparent),
+        radial-gradient(1px 1px at 50% 50%, rgba(255, 215, 0, 0.2), transparent);
+    background-size: 100px 100px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.service-card:hover::after,
+.service-card.selected::after {
+    opacity: 1;
+    animation: particleFloat 4s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-10px) rotate(90deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(180deg);
+    }
+    75% {
+        transform: translateY(-15px) rotate(270deg);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.3),
+                    0 0 60px rgba(255, 215, 0, 0.2),
+                    0 0 90px rgba(255, 215, 0, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 215, 0, 0.5),
+                    0 0 80px rgba(255, 215, 0, 0.3),
+                    0 0 120px rgba(255, 215, 0, 0.2);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-2px) rotate(-1deg); }
+    20%, 40%, 60%, 80% { transform: translateX(2px) rotate(1deg); }
+}
+
+.service-card:hover,
+.date-block:hover,
+.time-slot:hover {
+    animation: shake 0.4s ease-in-out;
+}
+
+/* Date Selector */
+.date-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.date-block {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.date-block:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.date-block.selected {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.2);
+    animation: glow 2s ease-in-out infinite;
+}
+
+.day {
+    display: block;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 5px;
+}
+
+.date {
+    display: block;
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Time Slots */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.time-slot {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.time-slot:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.time-slot.selected {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.2);
+    animation: glow 2s ease-in-out infinite;
+}
+
+.time-slot.occupied {
+    background: rgba(255, 107, 107, 0.1);
+    border-color: rgba(255, 107, 107, 0.3);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.time-slot.occupied:hover {
+    background: rgba(255, 107, 107, 0.15);
+    transform: none;
+    box-shadow: none;
+}
+
+.time-slot.occupied .service-icon {
+    opacity: 0.5;
+}
+
+/* Client Form */
+#clientForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Login Form */
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Forms */
+input {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #1a1a1a;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(255, 215, 0, 0.5);
+}
+
+.error-message {
+    color: #ff4444;
+    text-align: center;
+    margin-top: 10px;
+    display: none;
+}
+
+/* Success Message */
+#success {
+    text-align: center;
+}
+
+#success p {
+    margin: 20px 0;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.confirmation-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.confirmation-buttons button span {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+.logo-small {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    transform-origin: center 60%;
+    animation: swing 2.2s ease-in-out infinite;
+}
+
+.service-card.selected,
+.date-block.selected,
+.time-slot.selected {
+    animation: glow 2s ease-in-out infinite, pulse 1.5s ease-in-out infinite;
+}
